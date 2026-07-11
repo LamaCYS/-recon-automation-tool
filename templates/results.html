@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}نتائج الفحص — {{ result.hostname }}{% endblock %}
+
+{% block content %}
+<div class="container mb-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+        <div>
+            <h2 class="mb-1"><i class="bi bi-clipboard-data text-accent"></i> نتائج الفحص</h2>
+            <p class="text-muted mb-0">
+                الهدف: <code>{{ result.target }}</code> &middot;
+                Scan ID: <code>{{ scan_id }}</code>
+            </p>
+        </div>
+        <div class="btn-group">
+            <a href="{{ url_for('scan.download_report', scan_id=scan_id, fmt='json') }}" class="btn btn-outline-light">
+                <i class="bi bi-filetype-json"></i> JSON
+            </a>
+            <a href="{{ url_for('scan.download_report', scan_id=scan_id, fmt='csv') }}" class="btn btn-outline-light">
+                <i class="bi bi-filetype-csv"></i> CSV
+            </a>
+            <a href="{{ url_for('scan.download_report', scan_id=scan_id, fmt='pdf') }}" class="btn btn-accent">
+                <i class="bi bi-file-earmark-pdf"></i> تنزيل PDF
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card-glass p-3 text-center">
+                <div class="text-muted small">بدأ الفحص</div>
+                <div class="fw-bold">{{ result.started_at.split("T")[1][:8] if result.started_at else "-" }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card-glass p-3 text-center">
+                <div class="text-muted small">اكتمل الفحص</div>
+                <div class="fw-bold">{{ result.completed_at.split("T")[1][:8] if result.completed_at else "-" }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card-glass p-3 text-center">
+                <div class="text-muted small">عدد الوحدات</div>
+                <div class="fw-bold">{{ result.modules|length }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card-glass p-3 text-center">
+                <div class="text-muted small">Hostname</div>
+                <div class="fw-bold text-truncate">{{ result.hostname }}</div>
+            </div>
+        </div>
+    </div>
+
+    {% for module_name, module_data in result.modules.items() %}
+    <div class="module-card">
+        <div class="module-header">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-chevron-down toggle-icon"></i>
+                <strong>{{ module_name.replace("_", " ").title() }}</strong>
+            </div>
+            {% set status = module_data.get("status", "success") if module_data is mapping else "success" %}
+            <span class="badge badge-status-{{ status }}">{{ status }}</span>
+        </div>
+        <div class="module-body">
+            {% if module_data is mapping and module_data.get("error") %}
+                <div class="alert alert-warning py-2 mb-3"><i class="bi bi-exclamation-triangle"></i> {{ module_data.error }}</div>
+            {% endif %}
+
+            {# --- Subdomain enumeration: simple list --- #}
+            {% if module_name == "subdomain_enumeration" and module_data.get("subdomains") %}
+                <div class="d-flex flex-wrap gap-2">
+                    {% for sub in module_data.subdomains %}
+                        <span class="badge bg-secondary font-monospace">{{ sub }}</span>
+                    {% endfor %}
+                </div>
+
+            {# --- Directory discovery: simple table --- #}
+            {% elif module_name == "directory_discovery" and module_data.get("found") %}
+                <table class="table table-dark table-sm kv-table">
+                    <thead><tr><th>Path</th><th>Status Code</th></tr></thead>
+                    <tbody>
+                    {% for item in module_data.found %}
+                        <tr><td>{{ item.path }}</td><td>{{ item.status_code }}</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+
+            {# --- Technology detection: badges --- #}
+            {% elif module_name == "technology_detection" and module_data.get("detected") %}
+                <div class="d-flex flex-wrap gap-2">
+                    {% for tech in module_data.detected %}
+                        <span class="badge bg-dark border border-secondary text-accent">{{ tech }}</span>
+                    {% endfor %}
+                </div>
+
+            {# --- robots.txt / security.txt raw content --- #}
+            {% elif module_name in ["robots_txt", "security_txt"] and module_data.get("content") %}
+                <pre class="data-pre">{{ module_data.content }}</pre>
+
+            {# --- Generic fallback: pretty JSON --- #}
+            {% else %}
+                <pre class="data-pre">{{ (module_data.get("data") or module_data.get("records") or module_data) | tojson(indent=2) }}</pre>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

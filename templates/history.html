@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}سجل العمليات — Recon Automation Tool{% endblock %}
+
+{% block content %}
+<div class="container mb-5">
+    <h2 class="mb-4"><i class="bi bi-clock-history text-accent"></i> سجل العمليات السابقة</h2>
+
+    {% if items %}
+    <div class="card-glass p-0 overflow-hidden">
+        <table class="table table-dark table-hover mb-0 align-middle">
+            <thead>
+                <tr>
+                    <th>الهدف</th>
+                    <th>Scan ID</th>
+                    <th>وقت البدء</th>
+                    <th class="text-end">إجراءات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td><code>{{ item.target }}</code></td>
+                    <td class="font-monospace">{{ item.scan_id }}</td>
+                    <td>{{ item.started_at }}</td>
+                    <td class="text-end">
+                        <a href="{{ url_for('scan.view_results', scan_id=item.scan_id) }}" class="btn btn-sm btn-accent">
+                            <i class="bi bi-eye"></i> عرض النتائج
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="card-glass p-5 text-center">
+        <i class="bi bi-inbox fs-1 text-muted"></i>
+        <p class="text-muted mt-3 mb-0">لا يوجد أي عمليات فحص سابقة بعد.</p>
+        <a href="{{ url_for('main.home') }}" class="btn btn-accent mt-3">ابدأ فحصًا جديدًا</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

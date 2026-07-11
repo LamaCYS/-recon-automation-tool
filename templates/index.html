@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Recon Automation Tool — أداة أتمتة الاستطلاع{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <span class="badge bg-dark border border-secondary text-accent mb-3 px-3 py-2">
+            <i class="bi bi-mortarboard"></i> للأغراض التعليمية والاختبار المصرح به فقط
+        </span>
+        <h1>أتمتة مرحلة <span class="text-accent">الاستطلاع</span> لتطبيقات الويب</h1>
+        <p class="lead col-lg-8 mx-auto">
+            أداة شاملة تجمع بيانات WHOIS وDNS وHTTP وSSL والتقنيات المستخدمة والنطاقات الفرعية
+            في تقرير واحد منظم — جاهز للتصدير كـ PDF وCSV وJSON.
+        </p>
+    </div>
+</section>
+
+<section class="container mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card-glass p-4 p-md-5">
+                <form id="scanForm" class="scan-form" method="POST" action="{{ url_for('scan.start_scan') }}">
+                    <label for="target" class="form-label fw-bold">Domain أو URL</label>
+                    <div class="input-group input-group-lg mb-2">
+                        <span class="input-group-text bg-transparent border-secondary text-accent">
+                            <i class="bi bi-globe2"></i>
+                        </span>
+                        <input type="text" class="form-control" id="target" name="target"
+                               placeholder="example.com أو https://example.com" required autofocus>
+                    </div>
+                    <div class="form-text mb-3">أدخل النطاق أو الرابط الكامل للنظام المصرح لك بفحصه.</div>
+
+                    <div class="form-check form-switch mb-4">
+                        <input class="form-check-input" type="checkbox" role="switch"
+                               id="include_directory_scan" name="include_directory_scan">
+                        <label class="form-check-label" for="include_directory_scan">
+                            تفعيل Directory Discovery (فحص مسارات شائعة — اختياري)
+                        </label>
+                    </div>
+
+                    <button type="submit" id="scanSubmitBtn" class="btn btn-accent btn-lg w-100">
+                        <i class="bi bi-play-fill"></i> بدء الفحص
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container mb-5">
+    <h2 class="text-center mb-4">ماذا تجمع الأداة؟</h2>
+    <div class="row g-4">
+        {% set features = [
+            ("bi-person-vcard", "WHOIS Lookup", "بيانات تسجيل النطاق، المالك، تواريخ الإنشاء والانتهاء."),
+            ("bi-diagram-3", "DNS Lookup", "سجلات A وAAAA وMX وNS وTXT وCNAME وSOA."),
+            ("bi-braces-asterisk", "HTTP Headers", "رؤوس الاستجابة، Server، Redirects."),
+            ("bi-shield-lock", "SSL Certificate", "المُصدر، الصلاحية، SANs، بروتوكول TLS."),
+            ("bi-cpu", "Technology Detection", "اكتشاف CMS وFrameworks والمكتبات المستخدمة."),
+            ("bi-robot", "robots.txt", "استخراج قواعد الزحف المعلنة."),
+            ("bi-file-earmark-lock2", "security.txt", "معلومات الإبلاغ الأمني وفق RFC 9116."),
+            ("bi-folder2-open", "Directory Discovery", "فحص اختياري لمسارات شائعة ومعروفة."),
+            ("bi-hdd-network", "Subdomain Enumeration", "اكتشاف نطاقات فرعية عبر Certificate Transparency."),
+        ] %}
+        {% for icon, title, desc in features %}
+        <div class="col-md-4">
+            <div class="card-glass p-4 h-100">
+                <div class="feature-icon mb-3"><i class="bi {{ icon }}"></i></div>
+                <h5 class="fw-bold">{{ title }}</h5>
+                <p class="text-muted mb-0">{{ desc }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

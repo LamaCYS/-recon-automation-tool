@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}حول المشروع — Recon Automation Tool{% endblock %}
+
+{% block content %}
+<div class="container mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card-glass p-4 p-md-5">
+                <h2 class="mb-3"><i class="bi bi-info-circle text-accent"></i> حول المشروع</h2>
+                <p>
+                    <strong>Recon Automation Tool</strong> هي أداة مفتوحة المصدر مبنية بلغة Python وإطار Flask،
+                    صُممت لأتمتة مرحلة الاستطلاع (Reconnaissance) — أول وأهم مرحلة في منهجية اختبار
+                    اختراق تطبيقات الويب. تجمع الأداة بيانات من مصادر متعددة (WHOIS، DNS، HTTP، SSL،
+                    وغيرها) وتعرضها في تقرير منظم وقابل للتصدير.
+                </p>
+
+                <h5 class="mt-4 text-accent">الهدف من المشروع</h5>
+                <p>
+                    بُني هذا المشروع كجزء من مسار تعليمي في الأمن السيبراني لتوضيح كيفية أتمتة عمليات
+                    جمع المعلومات (OSINT / Recon) بطريقة منظمة وقابلة لإعادة الاستخدام، مع الالتزام
+                    الكامل بأخلاقيات الاختبار الأمني.
+                </p>
+
+                <h5 class="mt-4 text-accent">إخلاء المسؤولية (Disclaimer)</h5>
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    هذه الأداة مخصصة <strong>حصريًا</strong> للأغراض التعليمية واختبار الأنظمة التي تملك
+                    تصريحًا كتابيًا صريحًا لفحصها. أي استخدام غير مصرح به لهذه الأداة ضد أنظمة لا تملك
+                    إذنًا لفحصها هو مخالفة قانونية ويقع كامل المسؤولية على مستخدم الأداة.
+                </div>
+
+                <h5 class="mt-4 text-accent">المطور</h5>
+                <p class="mb-0">
+                    طالبة أمن سيبراني، كلية علوم وهندسة الحاسبات — جامعة طيبة (ينبع).
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

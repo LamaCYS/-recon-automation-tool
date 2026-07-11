@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}التوثيق — Recon Automation Tool{% endblock %}
+
+{% block content %}
+<div class="container mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card-glass p-4 p-md-5">
+                <h2 class="mb-4"><i class="bi bi-file-earmark-text text-accent"></i> التوثيق التقني</h2>
+
+                <h5 class="text-accent">1. طريقة الاستخدام</h5>
+                <ol>
+                    <li>من الصفحة الرئيسية، أدخل النطاق (مثال: <code>example.com</code>) أو رابطًا كاملًا.</li>
+                    <li>فعّل خيار <strong>Directory Discovery</strong> إن رغبت بفحص مسارات شائعة (اختياري).</li>
+                    <li>اضغط <strong>بدء الفحص</strong> وانتظر حتى تكتمل جميع الوحدات.</li>
+                    <li>استعرض النتائج مباشرة أو نزّلها بصيغة JSON / CSV / PDF.</li>
+                </ol>
+
+                <h5 class="text-accent mt-4">2. وحدات الفحص (Modules)</h5>
+                <table class="table table-dark table-sm kv-table">
+                    <thead><tr><th>الوحدة</th><th>الوصف</th></tr></thead>
+                    <tbody>
+                        <tr><td>whois</td><td>بيانات تسجيل النطاق عبر بروتوكول WHOIS</td></tr>
+                        <tr><td>dns</td><td>سجلات A, AAAA, MX, NS, TXT, CNAME, SOA</td></tr>
+                        <tr><td>http_headers</td><td>رؤوس استجابة HTTP وسلسلة إعادة التوجيه</td></tr>
+                        <tr><td>ssl_certificate</td><td>تفاصيل شهادة SSL/TLS ومدة صلاحيتها</td></tr>
+                        <tr><td>technology_detection</td><td>اكتشاف CMS/Frameworks اعتمادًا على الرؤوس والمحتوى</td></tr>
+                        <tr><td>robots_txt</td><td>محتوى ملف robots.txt إن وُجد</td></tr>
+                        <tr><td>security_txt</td><td>محتوى ملف security.txt وفق RFC 9116</td></tr>
+                        <tr><td>subdomain_enumeration</td><td>اكتشاف نطاقات فرعية عبر Certificate Transparency (crt.sh) — سلبي بالكامل</td></tr>
+                        <tr><td>directory_discovery</td><td>فحص اختياري لقائمة مسارات شائعة محدودة (Opt-in فقط)</td></tr>
+                    </tbody>
+                </table>
+
+                <h5 class="text-accent mt-4">3. واجهة برمجية (API)</h5>
+                <p>يمكن الوصول إلى نتائج أي فحص سابق برمجيًا عبر:</p>
+                <pre class="data-pre">GET /api/scan/&lt;scan_id&gt;</pre>
+
+                <h5 class="text-accent mt-4">4. متغيرات البيئة (.env)</h5>
+                <pre class="data-pre">SECRET_KEY=change-me
+FLASK_ENV=development
+REQUEST_TIMEOUT=8
+SCAN_DELAY=0.2
+MAX_HISTORY_ITEMS=100</pre>
+
+                <h5 class="text-accent mt-4">5. حدود الأداة</h5>
+                <ul class="mb-0">
+                    <li>Subdomain Enumeration يعتمد فقط على مصادر سلبية (crt.sh) ولا يقوم بأي Brute-force.</li>
+                    <li>Directory Discovery يستخدم قائمة مسارات محدودة جدًا وبمعدل طلبات منخفض، وهو معطّل افتراضيًا.</li>
+                    <li>الأداة لا تقوم بأي استغلال (Exploitation) أو هجمات فعلية على الهدف.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
