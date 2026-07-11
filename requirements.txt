@@ -4,7 +4,7 @@ python-whois==0.9.4
 dnspython==2.6.1
 requests==2.32.3
 beautifulsoup4==4.12.3
-reportlab==4.2.2
+reportlab==5.0.0
 python-dotenv==1.0.1
 validators==0.33.0
 gunicorn==22.0.0
