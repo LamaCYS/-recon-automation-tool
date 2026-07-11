@@ -1,0 +1,17 @@
+[tool.black]
+line-length = 110
+target-version = ["py312"]
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  reports
+  | data
+  | logs
+  | docs
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 110
+skip = ["reports", "data", "logs", "docs"]
